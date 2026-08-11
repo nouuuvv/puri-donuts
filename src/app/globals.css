@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+:root {
+  --background: #FFF8E8;
+  --foreground: #4A2C25;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  
+  /* Brand colors */
+  --color-cream: #FFF8E8;
+  --color-warm-cream: #F7EFD7;
+  --color-puri-pink: #E85B9D;
+  --color-soft-pink: #F3B6D0;
+  --color-dark-chocolate: #4A2C25;
+  --color-muted-matcha: #91A84F;
+  --color-warm-yellow: #E8B84A;
+  --color-white: #FFFDF8;
+}
+
+html {
+  @apply text-dark-chocolate antialiased bg-cream;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), sans-serif;
+  @apply min-h-screen flex flex-col font-sans selection:bg-puri-pink selection:text-white;
+}
+
+/* Scroll margin for sticky navbar offset */
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* Base headings */
+h1, h2, h3, h4, h5, h6 {
+  @apply font-semibold tracking-tight;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+  display: flex;
+  width: max-content;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none !important;
+    transform: none !important;
+    width: auto !important;
+    flex-wrap: wrap !important;
+    gap: 2rem !important;
+  }
+  .marquee-duplicate {
+    display: none !important;
+  }
+}
